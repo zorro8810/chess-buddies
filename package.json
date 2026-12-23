@@ -1,0 +1,12 @@
+{
+  "name": "chess-buddies",
+  "version": "1.0.0",
+  "description": "A playful chess game for kids that runs in the iPad browser.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

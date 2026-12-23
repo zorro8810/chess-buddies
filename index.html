@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="garden">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chess Buddies</title>
+  <meta name="description" content="A playful chess game for kids. Play with animal buddies or with a friend.">
+  <meta name="theme-color" content="#a9e1f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Chess Buddies">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="scene" aria-hidden="true"></div>
+
+  <main id="home">
+    <header class="title">
+      <div class="parade" id="parade" aria-hidden="true"></div>
+      <h1>Chess Buddies</h1>
+    </header>
+    <button class="btn main" id="resume" hidden data-t="keepPlaying"></button>
+    <h2 data-t="who"></h2>
+    <div class="cards" id="cards"></div>
+    <div class="home-row">
+      <span data-t="team"></span>
+      <div class="pick" id="side"></div>
+      <button class="btn" data-open-settings><span data-icon="settings"></span><span data-t="settings"></span></button>
+    </div>
+  </main>
+
+  <main id="game" hidden>
+    <div class="board-wrap"><div id="board" role="group"><div id="squares"></div><div id="pieces" aria-hidden="true"></div></div></div>
+    <section class="talk">
+      <p class="bubble" id="bubble" role="status"></p>
+      <div id="avatar" aria-hidden="true"></div>
+    </section>
+    <section class="caught-box" id="caught"><div class="tray" id="tray-them"></div><div class="tray" id="tray-us"></div></section>
+    <nav class="tools">
+      <button class="btn" id="undo"><span data-icon="undo"></span><span data-t="undo"></span></button>
+      <button class="btn" id="hint"><span data-icon="hint"></span><span data-t="hint"></span></button>
+      <button class="btn small" id="go-home"><span data-icon="home"></span><span data-t="home"></span></button>
+      <button class="btn small" id="again"><span data-icon="again"></span><span data-t="again"></span></button>
+      <button class="btn small" data-open-settings id="game-settings"><span data-icon="settings"></span><span data-t="settings"></span></button>
+    </nav>
+  </main>
+
+  <dialog id="promo" aria-labelledby="promo-title"><h2 id="promo-title" data-t="promote"></h2><div id="promo-choices"></div></dialog>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title" data-t="sureAgain"></h2><p data-t="sureAgainAbout"></p>
+    <div class="row"><button class="btn main" id="confirm-no" data-t="keep"></button><button class="btn" id="confirm-yes" data-t="again"></button></div>
+  </dialog>
+
+  <dialog id="end" aria-labelledby="end-title">
+    <div id="end-art" aria-hidden="true"></div><h2 id="end-title"></h2><p id="end-about"></p>
+    <div class="row"><button class="btn main" id="end-again" data-t="playAgain"></button><button class="btn" id="end-look" data-t="showBoard"></button><button class="btn" id="end-home" data-t="home"></button></div>
+  </dialog>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <h2 id="settings-title" data-t="settings"></h2>
+    <div class="settings-list" id="settings-list"></div>
+    <div class="row"><button class="btn main" id="settings-close" data-t="close"></button></div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
