@@ -21,7 +21,7 @@ A playful chess game for kids that runs in the browser on an iPad. Every piece h
 
 ## Put it on an iPad
 
-1. Open the game's address in Safari.
+1. Open the game's address in Safari. To play from your own computer, see [Play over home Wi-Fi](#play-over-home-wi-fi).
 2. Tap the **Share** button, then **Add to Home Screen**.
 3. Open it from the new icon. It runs full screen, like an app.
 
@@ -36,6 +36,17 @@ npm start
 ```
 
 Then open <http://localhost:4173>. To use another port, set `PORT`.
+
+### Play over home Wi-Fi
+
+1. Connect the iPad and the computer to the same Wi-Fi.
+2. Run `npm start` on the computer and leave it running.
+3. Find the computer's address. On a Mac, run `ipconfig getifaddr en0`.
+4. On the iPad, open `http://<that address>:4173` in Safari.
+
+The computer must stay on while playing. Playing offline needs a secure (`https`) address, so it does not work this way.
+
+### Tests
 
 Run the tests with:
 
@@ -68,4 +79,6 @@ npm test
 
 ## Publishing
 
-Every push to `main` runs the tests and, if they pass, publishes the game to GitHub Pages. The steps are in `.github/workflows/deploy.yml`. In the repository, **Settings → Pages → Source** must be set to **GitHub Actions**.
+Every push to `main` runs the tests. While the repository is private, that is all that happens.
+
+If the repository is made public, a push to `main` also publishes the game to GitHub Pages once the tests pass. Set **Settings → Pages → Source** to **GitHub Actions** first. The steps are in `.github/workflows/deploy.yml`.
