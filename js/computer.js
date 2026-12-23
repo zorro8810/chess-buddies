@@ -15,7 +15,11 @@ export function createComputer(start = startWorker, thinkHere = chooseMove) {
     worker = null; // the next move tries the worker again
     for (const [id, { job, done }] of replies) {
       replies.delete(id);
-      done(thinkHere(...job));
+      try {
+        done(thinkHere(...job));
+      } catch {
+        done(null); // no move rather than a request that never answers
+      }
     }
   }
 

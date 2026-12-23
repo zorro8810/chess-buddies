@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { createComputer } from '../js/computer.js';
 import { Position, START_FEN, moveToText } from '../js/engine.js';
 
@@ -36,4 +38,21 @@ test('the buddy still moves when the worker fails to load', async () => {
 test('the buddy still moves when workers are not available', async () => {
   const ask = createComputer(() => { throw new ReferenceError('Worker is not defined'); });
   assert.ok(legal.includes(await ask(START_FEN, 'bunny', [])));
+});
+test('a hint comes back through the worker and without it', async () => {
+  const { start } = fakeWorker((w, { id, level }) => w.onmessage({ data: { id, move: level === 'hint' ? 'd2d4' : null } }));
+  assert.equal(await createComputer(start)(START_FEN, 'hint', []), 'd2d4');
+  const noWorker = createComputer(() => { throw new ReferenceError('Worker is not defined'); });
+  assert.ok(legal.includes(await noWorker(START_FEN, 'hint', [])));
+});
+test('a request still answers when the page cannot work out a move either', async () => {
+  const { start } = fakeWorker((w) => w.onerror(new Event('error')));
+  const ask = createComputer(start, () => { throw new TypeError('bad level'); });
+  assert.equal(await ask(START_FEN, 'nope', []), null);
+});
+test('every call in main.js passes the position, the level and the seen positions', () => {
+  const main = readFileSync(fileURLToPath(new URL('../js/main.js', import.meta.url)), 'utf8');
+  const calls = [...main.matchAll(/askComputer\(((?:[^()]|\([^()]*\))*)\)/g)].map((m) => m[1]);
+  assert.ok(calls.length >= 2, 'finds the buddy move and the hint');
+  for (const args of calls) assert.match(args, /^game\.pos\.fen\(\), [^,]+, game\.keys$/, `askComputer(${args})`);
 });

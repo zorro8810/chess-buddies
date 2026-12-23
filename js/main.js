@@ -283,7 +283,7 @@ async function giveHint() {
   if (!myTurn()) return;
   const id = ++turnId;
   $('hint').disabled = true;
-  const text = await askComputer('hint');
+  const text = await askComputer(game.pos.fen(), 'hint', game.keys);
   if (id !== turnId || !text) return;
   $('hint').disabled = false;
   const move = game.pos.legalMoves().find((m) => moveToText(m) === text);
