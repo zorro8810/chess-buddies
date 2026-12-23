@@ -64,11 +64,12 @@ npm test
 | `js/engine.js` | Chess rules |
 | `js/ai.js` | How the animal buddies choose moves |
 | `js/ai-worker.js` | Runs the buddies in the background so the game stays smooth |
+| `js/computer.js` | Asks the background worker for a buddy's move, and works it out on the page if the worker fails |
 | `js/art.js` | Drawings of the pieces, animals, scenery and icons |
 | `js/i18n.js` | All the words, in English and Vietnamese |
 | `js/sound.js` | Sound effects, made in code |
-| `sw.js` | Offline support |
-| `test/` | Tests for the rules, the buddies, the offline file list and the translations |
+| `sw.js` | Offline support. Uses the saved copy when there is no network or the site answers with an error page |
+| `test/` | Tests for the rules, the buddies, offline support, the offline file list and the translations |
 
 ### Common changes
 

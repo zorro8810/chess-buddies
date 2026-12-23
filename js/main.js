@@ -3,6 +3,7 @@ import { Game, WHITE, BLACK, PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING, moveToText
 import { pieceSvg, BUDDIES, friendArt, ICONS, SCENES } from './art.js';
 import { STRINGS, detectLanguage, translate } from './i18n.js';
 import { playSound, setSound, unlockSound } from './sound.js';
+import { createComputer } from './computer.js';
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -60,25 +61,12 @@ function savedGame() {
 
 // ---------- Computer opponent ----------
 
-let worker = null;
-const replies = new Map();
-let requestId = 0;
-
-function askComputer(level) {
-  if (!worker) {
-    worker = new Worker(new URL('./ai-worker.js', import.meta.url), { type: 'module' });
-    worker.onmessage = ({ data }) => { replies.get(data.id)?.(data.move); replies.delete(data.id); };
-  }
-  return new Promise((done) => {
-    replies.set(++requestId, done);
-    worker.postMessage({ id: requestId, fen: game.pos.fen(), level, keys: game.keys });
-  });
-}
+const askComputer = createComputer();
 
 async function computerTurn() {
   const id = ++turnId;
   $('avatar').classList.add('busy');
-  const [text] = await Promise.all([askComputer(opponent), wait(900)]);
+  const [text] = await Promise.all([askComputer(game.pos.fen(), opponent, game.keys), wait(900)]);
   if (id !== turnId) return;
   $('avatar').classList.remove('busy');
   makeMove(game.pos.legalMoves().find((m) => moveToText(m) === text));
